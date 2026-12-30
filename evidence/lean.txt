@@ -1,0 +1,15 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+c6cd730ba72ea92ddd54b7e5468ee59543725a4dd71fe44e4114f90de0d50572  Chamber.lean
+'CubeRigidity.Chamber.lowerOffset' does not depend on any axioms
+'CubeRigidity.Chamber.removeOffset' depends on axioms: [propext, Quot.sound]
+'CubeRigidity.Chamber.reattach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRigidity.Chamber.totalArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRigidity.Chamber.prefixCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+0d838e6fdfc5f2d9429c75c33832183b448b3862894c53795f544ebe5c64a020  Reveal.lean
+'CubeRigidity.PairReveal.survivingPairs' depends on axioms: [propext, Quot.sound]
+'CubeRigidity.PairReveal.lowerBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRigidity.PairReveal.upperBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRigidity.PairReveal.joinCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRigidity.PairReveal.convexGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRigidity.PairReveal.inductiveStep' depends on axioms: [propext, Classical.choice, Quot.sound]

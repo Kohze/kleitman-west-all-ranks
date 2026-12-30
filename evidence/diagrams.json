@@ -1,0 +1,132 @@
+{
+  "rectangles": [
+    {
+      "r": 6,
+      "b": 8,
+      "L": 3,
+      "diagrams": 115,
+      "groups": 18,
+      "mixed": 48,
+      "ties": 8,
+      "covers": 130
+    },
+    {
+      "r": 6,
+      "b": 8,
+      "L": 5,
+      "diagrams": 1519,
+      "groups": 344,
+      "mixed": 884,
+      "ties": 354,
+      "covers": 1681
+    },
+    {
+      "r": 6,
+      "b": 8,
+      "L": 7,
+      "diagrams": 3003,
+      "groups": 1716,
+      "mixed": 0,
+      "ties": 0,
+      "covers": 1287
+    },
+    {
+      "r": 8,
+      "b": 8,
+      "L": 3,
+      "diagrams": 156,
+      "groups": 18,
+      "mixed": 72,
+      "ties": 12,
+      "covers": 190
+    },
+    {
+      "r": 8,
+      "b": 8,
+      "L": 5,
+      "diagrams": 3280,
+      "groups": 350,
+      "mixed": 2360,
+      "ties": 1068,
+      "covers": 4254
+    },
+    {
+      "r": 8,
+      "b": 8,
+      "L": 7,
+      "diagrams": 11302,
+      "groups": 5808,
+      "mixed": 6220,
+      "ties": 4500,
+      "covers": 5494
+    },
+    {
+      "r": 8,
+      "b": 10,
+      "L": 3,
+      "diagrams": 201,
+      "groups": 18,
+      "mixed": 96,
+      "ties": 12,
+      "covers": 266
+    },
+    {
+      "r": 8,
+      "b": 10,
+      "L": 5,
+      "diagrams": 5982,
+      "groups": 350,
+      "mixed": 4556,
+      "ties": 1516,
+      "covers": 10191
+    },
+    {
+      "r": 8,
+      "b": 10,
+      "L": 7,
+      "diagrams": 31502,
+      "groups": 5808,
+      "mixed": 21415,
+      "ties": 10565,
+      "covers": 39646
+    },
+    {
+      "r": 10,
+      "b": 10,
+      "L": 3,
+      "diagrams": 254,
+      "groups": 18,
+      "mixed": 128,
+      "ties": 16,
+      "covers": 350
+    },
+    {
+      "r": 10,
+      "b": 10,
+      "L": 5,
+      "diagrams": 10506,
+      "groups": 350,
+      "mixed": 8574,
+      "ties": 3054,
+      "covers": 19360
+    },
+    {
+      "r": 10,
+      "b": 10,
+      "L": 7,
+      "diagrams": 86232,
+      "groups": 6468,
+      "mixed": 71140,
+      "ties": 42100,
+      "covers": 122868
+    }
+  ],
+  "totals": {
+    "diagrams": 154052,
+    "groups": 21266,
+    "mixed": 115493,
+    "ties": 63205,
+    "covers": 205717,
+    "lex": 478181
+  }
+}

@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ochre}{HTML}{B56325}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=ink,linkcolor=ink,pdfencoding=auto,bookmarksopen=false]{hyperref}
+\hypersetup{
+  pdftitle={The Kleitman-West problem at all ranks and sizes},
+  pdfauthor={Robin Gounder and Samuel Schmidt},
+  pdfsubject={Research preprint v1.0.0, 30 December 2026},
+  pdfkeywords={Kleitman-West problem, Johnson graph, edge isoperimetry, lexicographic order, adjacent pairs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Johnson graphs at all ranks and sizes}
+\fancyhead[R]{\small\color{sea}R. Gounder and S. Schmidt}
+\fancyfoot[R]{\textcolor{ink}{\thepage}}
+\fancyfoot[L]{\footnotesize\color{ink}30 December 2026}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\asym}{\asymp}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
+\allowdisplaybreaks[2]
+\title{\vspace{-32pt}\bfseries\color{ink}The Kleitman--West problem\\[3pt] at all ranks and sizes}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small Research preprint v1.0.0\quad 30 December 2026\vspace{-5pt}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Rad}{\mathsf R}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\bn}[2]{\binom{#1}{#2}}
+\newcommand{\om}{\omega}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\avg}{\mathsf d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\inv}{\operatorname{inv}}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We determine the maximum number of edges induced by a given number of vertices of a Johnson graph, up to a relative error tending uniformly to zero over all ranks and all nontrivial family sizes. The formula uses a real parameter determined by a binomial coefficient. When this parameter grows, the initial segment in lexicographic order is asymptotically optimal. The proof in that range removes one occupied and one vacant coordinate at random. A convex function of the normalized edge count pays for the correlation between the remaining edges and the information revealed. For families of polynomial size, a decomposition of partitions in a rectangle reduces the problem to bounded rank, where we use the fixed-rank theorem of Zeng.
+\end{abstract}
+
+\section{Main results}
+
+Two $r$-sets are adjacent if they differ by exchanging a single element. The Kleitman--West problem asks for the maximum number of adjacent pairs among $m$ such sets. Complementation preserves the graph, so we take $1\le r\le n/2$ and set $b=n-r$. Define
+\[
+ \avg_{r,b}(m)=\max_{|\FF|=m}\frac{2 e(\FF)}m,
+ \qquad
+ \FF\subseteq\binom{[r+b]}r ,
+\]
+where $e$ counts unordered adjacent pairs. Thus $\avg$ is the largest induced average degree. For $m\le b+1$ it equals $m-1$ since we can fix $r-1$ elements and vary the last one.
+
+For $1\le m\le\binom{b+r}r$ let $y\in[0,r]$ solve
+\begin{equation}\label{y}
+ \binom{b+y}b=\prod_{i=1}^b(1+y/i)=m .
+\end{equation}
+For an integer $k\ge1$ put
+\[
+ F_k(u)=\max\{u^{1+1/k},\,2u-1+(1-u)^{1+1/k}\}
+ \quad(0\le u\le1),\qquad
+ G_k(x)=\lfloor x\rfloor+F_k(x-\lfloor x\rfloor).
+\]
+These functions occur in the fixed-rank result of Zeng~\cite{Zeng}.
+
+\begin{theorem}\label{all}
+For $b+1<m\le\binom{b+r}r$, set
+\[
+ k=\lfloor y+1/2\rfloor,\qquad x=m/\binom{b+k}k .
+\]
+Then, uniformly over these $m$ and $1\le r\le b$ as $b\to\infty$,
+\begin{equation}\label{uniform}
+ \avg_{r,b}(m)=(1+o(1))\, b k\,G_k(x)/x .
+\end{equation}
+\end{theorem}
+
+For example, if $m\sim c b^j$ with $c>0$ and $j$ a fixed positive integer, then $\avg_{r,b}(m)/b\to j G_j(j!c)/(j!c)$, including the clique range. If $b^j=o(m)$ and $m=o(b^{j+1})$, then $\avg_{r,b}(m)/b\to j$. When $y\to\infty$ the result takes the simpler form $\avg_{r,b}(m)\sim by$, with a quantitative estimate below.
+
+\heading{An entropy parameter.}
+Use natural logarithms and let
+\[
+ F(z)=(1+z)\log(1+z)-z\log z\quad(z\ge0),\qquad
+ G(z)=F'(z)=\log(1+1/z)\quad(z>0),
+\]
+with $0\log0=0$. Define $a$ by $bF(a/b)=\log m$. We have $0\le a\le r$ by the binomial entropy bound. Write $\avg^{\rm lex}_{r,b}(m)$ for the average degree of the first $m$ words in lexicographic order, taking a one before a zero at the first differing coordinate.
+
+\begin{theorem}\label{large}
+There is an absolute constant $C$ such that at every rank and size in the stated range,
+\begin{equation}\label{entropy}
+ b(a-3)\ \le\ \avg^{\rm lex}_{r,b}(m)
+ \ \le\ \avg_{r,b}(m)\ \le\ b\big(a+C\log(2+a)\big).
+\end{equation}
+In particular the lexicographic family is asymptotically optimal whenever $a\to\infty$.
+\end{theorem}
+
+The estimate is useful even for very slow divergence of $a$. It implies a sharp exponential-size limit. Write $h(p)=-p\log p-(1-p)\log(1-p)$.
+
+\begin{corollary}\label{exp}
+If $r/n\to p\in(0,1/2]$ and $(\log m)/n\to s\in[0,h(p)]$, then
+\[
+ \lim_{n\to\infty}\frac{\avg_{r,b}(m)}{n^2}
+   =(1-p)^2 F^{-1}\left(\frac{s}{1-p}\right).
+\]
+\end{corollary}
+\begin{proof}
+Divide \eqref{entropy} by $n^2$ and use continuity and strict increase of $F$.
+\end{proof}
+
+\heading{Background and proof outline.}
+Ahlswede and Katona~\cite{AK} solved the rank two case. Zeng~\cite[Theorem 1.1]{Zeng} determined a relative asymptotic over the full size range for each fixed rank. Our earlier preprint~\cite{short} concerns exact values in a quadratic range. Another paper~\cite{ball} obtains a sharp exponential-size limit for the induced spectral radius and a strict inequality for the average degree. Corollary~\ref{exp} gives the average degree limit itself.
+
+The proof of Theorem~\ref{large} is independent of the fixed-rank result. The upper bound can be proved at rank $b$ since adjoining $b-r$ elements common to all sets preserves every adjacency. We pass to a shifted family, whose edge count is the sum of inversion counts of its words. The coordinate probabilities control this sum through a scalar entropy inequality. Revealing the positions of a random one and zero together keeps the two counts equal. We use a convex potential to pass the entropy bound through these successive restrictions.
+
+For bounded $a$, products of long rows and columns in a partition encoding need separate treatment. We split them according to their relative order, so each piece is a family at bounded rank with almost the same edge count. A set of extra coordinates distinguishes the pieces. Sampling removes the extra coordinates with a small relative cost. This step reduces the full small-size question to fixed rank.
+
+\section{Shifting and marginal entropy}\label{shift}
+
+Encode a set by its binary word and write $\inv(x)$ for the number of ordered positions $i<j$ with $x_i=0$, $x_j=1$. A family is shifted if replacing any such pair by $1,0$ keeps the word in the family. For a shifted family
+\begin{equation}\label{area}
+ e(\FF)=\sum_{x\in\FF}\inv(x),\qquad
+ \inv(x)=\sum_j(j-1)x_j-\binom r2 .
+\end{equation}
+Indeed, each edge is counted from its later endpoint. We may assume a maximizing family is shifted. For completeness, on any two positions move a singleton of a transposed pair to the earlier word, leaving double pairs fixed. Edges within each pair are preserved. A fixed word under the transposition sees either both words of a pair or neither. Edges between distinct two-word orbits, if present, match words having the same two bits, and sorting both pairs can only increase the count. Repeating terminates since the sum of occupied positions strictly decreases at every nontrivial step.
+
+\begin{lemma}\label{scalar}
+For a nonnegative random variable $X$ of finite range with $\E X\le1$ and an independent copy $X'$, one has
+\[
+ \E F(X)\ge F\big(\E\min(X,X')\big).
+\]
+\end{lemma}
+\begin{proof}
+Put $v=\E\min(X,X')$. We may take $0<v<1$ since $v=0$ is immediate and $v=1$ forces $X=1$ almost surely. Hold the atom weights fixed and let their locations vary in nondecreasing order. Both $\E X$ and $v$ are linear in the locations, and $\E F(X)$ is concave. The location polytope cut out by $v$ fixed and $\E X\le1$ is compact since all the weights are positive. At a minimum there are at most two distinct positive values, with the mean constraint tight if there are two. Indeed, otherwise perturb the blocks of equal positive locations in a common nonzero null direction of the active constraints. Strict concavity on the positive half-line excludes such a minimum.
+
+For one positive value of probability $w$, we have $v\le w\le1$ and the cost is $w F(v/w^2)$. This equals $F(v)$ at both endpoints by $F(x)=x F(1/x)$ for $x>0$. It is at least this large between them since $F(x)/\sqrt x$ increases up to $1$ then decreases. The sign of its derivative on $(0,1)$ is the sign of
+$x\log(1+1/x)-\log(1+x)$, positive by strict concavity and the zero endpoint values. Use reciprocity for the other half.
+
+Suppose the mean is one and there are two positive locations and an atom at zero. Put probability $x\Pr(X=x)$ at $1/x$ for each positive $x$. This gives a law with the same cost by reciprocity and the same $v$ since $xy\min(1/x,1/y)=\min(x,y)$. Its mean is $\Pr(X>0)<1$. For any two positive locations with slack in the mean constraint, keep the weights and $v$ fixed and move to an endpoint of the feasible segment without increasing the cost. There the locations merge, the smaller becomes zero, or the mean reaches one. The last case now has no zero atom.
+
+It remains to consider a law with two positive values, mean one and no zero atom. Write $w$ for the probability of the larger one. Solving for the two values gives $(v-w)/(1-w)$ and $1+(1-v)/w$, with $0<w<v$. The cost
+\[
+ (1-w)F\left(\frac{v-w}{1-w}\right)
+   +w F\left(1+\frac{1-v}{w}\right)
+\]
+is concave in $w$ by concavity of the perspective $(s,t)\mapsto s F(t/s)$ for $s>0$. This last fact follows immediately by using weights proportional to $s$ in the concavity inequality for $F$. Both endpoint limits are $F(v)$ since $F(x)=O(1+\log x)$ at infinity. This completes the proof.
+\end{proof}
+
+Consider a shifted family in the balanced slice of $2b$ letters with $b$ ones, and let $q_i$ be the coordinate probabilities for a uniform word. Put $v=2e(\FF)/(|\FF|b^2)$, so $0\le v\le1$ by the degree bound. Then
+\begin{equation}\label{marginal}
+ H=\frac1b\sum_{i=1}^{2b} h(q_i)\ge F(v).
+\end{equation}
+Indeed $q_i$ is nonincreasing by shifting, so
+\[
+ \sum_{i,j}\min(q_i,q_j)(1-\max(q_i,q_j))
+ =\sum_j(2j-1)q_j-b^2=2\E\inv(x).
+\]
+Choose $i$ with probability $(1-q_i)/b$ and set $X=q_i/(1-q_i)$, ignoring zero weights. Then $\E X\le1$, $\E\min(X,X')=v$ and $\E F(X)=H$. Apply Lemma~\ref{scalar}.
+
+\section{Removing one occupied and one vacant letter}\label{pair}
+
+Choose a uniform member of $\FF$ as in \eqref{marginal}, then choose one of its $b$ occupied and one of its $b$ vacant positions independently and uniformly. Let $(i,j)$ be the resulting pair, with $i$ occupied. Write $m=|\FF|$ and $m_{ij}$ for the size of the family obtained by fixing those positions to $1,0$ respectively and erasing them. It is shifted in the remaining order, and given $(i,j)$ the remaining word is uniform in this family. Write $v',H'$ for its parameters as in \eqref{marginal}. Assume $b\ge2$ and let
+\[
+ I=\log(m/m_{ij}),\qquad J=\E I.
+\]
+Only positive $m_{ij}$ occur in this experiment. We have
+\begin{align}
+ \E v'&=v,\label{vstep}\\
+ J&\ge (1-1/b)\E H',\qquad 0\le H'\le 2\log 2,\label{hstep}\\
+ \E I^2&\le G(v) J+16v G(v)\qquad(v>0).\label{istep}
+\end{align}
+For \eqref{vstep}, each inversion survives with probability $(1-1/b)^2$ given the word, and use \eqref{area} twice. For \eqref{hstep} first reveal $i$. The information loss in the family size is $-\log q_i$ with probability $q_i/b$. Its expectation is $b^{-1}\sum -q_i\log q_i$. The expected value of this sum with the new coordinate probabilities after both revelations can only decrease by concavity, already counting the erased letters as deterministic. For the second loss condition on $i$ and use the same argument with the probabilities of vacancy under this conditioning. Their sum is still $b$. Adding the bounds proves \eqref{hstep}. Finally the probability of $(i,j)$ is $\exp(-I)/b^2$, so $\Pr(I>t)\le4\exp(-t)$. Writing $g=G(v)\ge\log2$ gives
+\[
+ \E I^2\le gJ+\E[I(I-g)_+]\le gJ+4(g+2)\exp(-g)
+          \le gJ+16vg .
+\]
+
+\subsection{The inductive potential}
+
+Set $C_0=256$, $K=8C_0$. With $P(x)=xG(x)$ define on $[0,1]$
+\begin{equation}\label{potential}
+ T_b(x)= b x F(x)-C_0 P(x)\left(24+\log(1+b x/K)\right)
+\end{equation}
+by continuity at zero. We claim for every nonempty shifted family in the balanced slice that
+\begin{equation}\label{ind}
+ v\log m\ge T_b(v).
+\end{equation}
+Two features of this potential will be used. The factor $x$ makes the first term convex. The subtracted correction grows logarithmically in $b x$, allowing it to be effective even for $b x$ much smaller than $\log b$.
+
+For $0<x\le1$,
+\[
+ T_b''(x)\ge (3b/4)G(x).
+\]
+In fact $(xF(x))''=2G(x)-1/(1+x)\ge G(x)$, since $\log(1+t)\ge t/(1+t)$. Also $P$ is increasing and concave with $P'\le G$. The second derivative of the product subtracted in \eqref{potential} is therefore at most $2 C_0 b G(x)/K$ including the coefficient. For $\Delta_+=(v'-v)_+$ and $\Delta_-=(v-v')_+$, \eqref{vstep} and Taylor's formula give
+\begin{equation}\label{gain}
+ \E T_{b-1}(v')\ge T_{b-1}(v)
+         +(b/8)\E[g\Delta_-^2+\Delta_+^2]
+ \quad (v>0).
+\end{equation}
+Indeed on the left of $v$ use $G(x)\ge g$, and on the right use $G(x)\ge\log2>2/3$, with $(b-1)/b\ge1/2$. For a zero endpoint take a limit.
+
+\begin{proof}[Proof of \eqref{ind}]
+The assertion is immediate for $v=0$ and for $bv\le K$, since $F(v)=v G(v)+\log(1+v)\le3vG(v)$ and $3K=24C_0$. This includes the base $b=1$. Suppose $bv>K$ and use the induction hypothesis on every smaller family. Then
+\begin{equation}\label{recur}
+ v\log m=\E[v'\log m_{ij}]+\E[v'I]\ge\E T_{b-1}(v')+\E[v'I].
+\end{equation}
+The revealed information and the new edge count can be correlated. We bound that cost from two sides using exactly the available gain in \eqref{gain}.
+
+First $v'I\ge v I-\Delta_- I$. Completing a square and using \eqref{istep} yields
+\[
+ \E[v'I]+(bg/8)\E\Delta_-^2
+ \ge vJ-\frac{2\E I^2}{bg}\ge(v-2/b)J-32v/b.
+\]
+Second, let $s=1-1/b$. By \eqref{hstep},
+\begin{align*}
+ vJ &\ge s\E[v'H']-s\E[\Delta_+ H']\\
+    &\ge s v F(v) -(b/8)\E\Delta_+^2-8J/b .
+\end{align*}
+Here we used $H'\ge F(v')$, convexity of $xF(x)$, and
+$\E (H')^2\le 2\E H'\le4J$. Thus, using $1-10/(bv)>0$,
+\[
+ (v-2/b)J\ge
+    (1-10/(bv))s v F(v)-(b/8)\E\Delta_+^2.
+\]
+Indeed multiply the preceding inequality after moving $8J/b$ to the left by $(v-2/b)/(v+8/b)\in[1-10/(bv),1]$. Consequently
+\begin{align*}
+ \E[v'I]+(b/8)\E[g\Delta_-^2+\Delta_+^2]
+ &\ge vF(v)-((v+10)F(v)+32v)/b\\
+ &\ge v F(v)- 82 v G(v)/b.
+\end{align*}
+Use $F(v)\le3vG(v)$ and $G(v)\ge2/3$ in the last line. The right side dominates $T_b(v)-T_{b-1}(v)$ because
+\[
+ C_0\log\frac{K+bv}{K+(b-1)v}
+       \ge\frac{C_0 v}{K+bv}\ge\frac{128}{b}.
+\]
+Together with \eqref{gain} and \eqref{recur} this proves the induction.
+\end{proof}
+
+\subsection{Comparison with the lexicographic family}
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+Embed any family into the balanced slice as described after Corollary~\ref{exp}. Shift there and take $v$ for the resulting family. When $bv>a$ apply \eqref{ind} and concavity of $F$ to obtain
+\[
+ (bv-a)G(v)\le b(F(v)-F(a/b))\le C_0 G(v)(24+\log(1+bv/K)).
+\]
+Hence $bv\le a+C\log(2+a)$ with an absolute $C$. Indeed for $bv$ sufficiently large the right-hand correction after cancellation is at most $bv/2$, so $bv\le2a$ in the logarithm. This gives the upper bound since the original average degree is at most $b^2v$.
+
+For the other direction, decompose the initial segment into full families of suffixes with a prescribed initial string. Recursively, whenever the remaining segment is not the whole remaining slice, split it by the next letter. Take the whole first branch if it fits, then continue with the residual segment in the other branch. If the first branch does not fit continue in that first branch. Count a full slice as a single piece and stop on it.
+
+In a full piece with $j$ ones and $b-i$ zeros in the suffix, the prefix has $i$ zeros. The average inversion count in the piece is at least $j(b-i)/2+ij\ge bj/2$, counting only inversions internal to the suffix and from a prefix zero to a suffix one. We use \eqref{area} on the original initial segment, which is shifted.
+
+Let $l=\lfloor y\rfloor$. The suffix ranks of successive pieces are nonincreasing and the first is $l$. Indeed the first full prefix of leading ones has $l$ remaining ones by \eqref{y}. For the monotonicity, after outputting a branch with $j$ remaining ones, the unprocessed branch has $j+1$ remaining ones. Its size, if fully included, would have made the parent full. Thus at least one further one is fixed before a new piece is output. More generally, just before the first piece of rank at most $l-t$, the remaining segment has size at most $\binom{b+l-t+1}b$, since its parent has at most $l-t+1$ remaining ones. This includes all subsequent pieces. Hence the suffix rank $J$ of a uniform word satisfies
+\[
+ \Pr(J\le l-t)\le\frac{\binom{b+l-t+1}b}{\binom{b+l}b}\le2^{1-t}
+          \quad(1\le t\le l)
+\]
+by $l\le b$. Thus $\E J\ge l-2$. Finally $\binom{b+y}b\le\exp(bF(y/b))$ for real $y\ge0$, by comparing $\sum_{i=1}^b\log(1+y/i)$ with its integral on $[0,b]$. So $y\ge a$ and $\avg^{\rm lex}_{r,b}(m)\ge b(l-2)\ge b(a-3)$.
+\end{proof}
+
+We will also use
+\begin{equation}\label{ay}
+ 0\le y-a\ll\log(2+a).
+\end{equation}
+For this, the integral comparison just made has error at most $\int_0^1\log(1+y/u)\,du=F(y)$ by using the integrals on $[i,i+1]$ in the opposite direction. Now $F(y)\le1+\log(1+y)$, and $G(y/b)\ge\log2$ when $0<y\le b$. Apply the same absorption as above.
+
+\section{Reducing polynomial sizes to bounded rank}\label{partition}
+
+\begin{theorem}\label{reduce}
+Fix an integer $d\ge1$ and put $R=2d+1$. Uniformly for $R\le r\le b$ and $2\le m\le b^d$,
+\[
+ \avg_{R,b}(m)\le\avg_{r,b}(m)\le
+ \big(1+O_d(b^{-1/(d+1)}\log b)\big)\avg_{R,b}(m)
+\]
+for sufficiently large $b$.
+\end{theorem}
+
+\begin{proof}
+The first inequality follows by adjoining $r-R$ common letters. For $m\le b+1$ equality is immediate. Suppose $m>b+1$. Shift a maximizing family. For each word, record the numbers of zeros before its successive ones and reverse the list. This gives a partition $\lambda$ in an $r$ by $b$ rectangle, with zero parts allowed. Its area $|\lambda|$ is $\inv(x)$. A family is shifted exactly when these partitions form an ideal in componentwise order. Indeed adjacent swaps of $01$ to $10$ remove single corner cells and all subpartitions can be obtained this way. Every allowed longer swap also decreases the partition. In particular
+\begin{equation}\label{areacount}
+ m\avg_{r,b}(m)=2\sum_{\lambda\in\FF}|\lambda|.
+\end{equation}
+
+\heading{Long rows and columns.}
+Choose $L=\lceil C_d b^{d/(d+1)}\rceil$ with $C_d$ a sufficiently large fixed constant. A row or column is long if it contains at least $L$ cells. Every partition in $\FF$ has at most $d$ long rows and columns in total. Indeed otherwise take $s$ rows and $t$ columns with $s+t=d+1$, using the first ones of each kind. The partition contains the union of an $s$ by $L$ and an $L$ by $t$ rectangle from the upper left corner. Retaining the $s$ by $t$ intersection, we can independently shorten the rightward arms and the downward legs to partitions in $s$ by $L-t$ and $L-s$ by $t$ rectangles. Thus
+\[
+ m\ge\binom{L-t+s}s\binom{L-s+t}t>b^d
+\]
+for large $b$ by the choice of $C_d$, a contradiction.
+
+For a partition with $s$ long rows and $t$ long columns, remove them, leaving a partition $\mu$ with both dimensions less than $L$. Its area is $O_d(L\log b)$. Indeed if its largest contained square has side $h$, then $m\ge\binom{2h}h\ge2^h$ by taking subpartitions of the square in the original diagram. All cells of $\mu$ belong to its first $h$ rows or first $h$ columns, proving the bound.
+
+\heading{Ordering the two lists.}
+Group the partitions by $s,t,\mu$ and by the order of the combined list of $k=s+t$ long row lengths and column heights. The list is decreasing in the weak sense. Break ties in favor of a row and keep the original order within each kind. Only the string of row and column labels is recorded in the group data. For combined values $x_1\ge\cdots\ge x_k$ let $d_i$ be the number of column-to-row transitions from position $i$ to the end. Such transitions require a strict decrease. Then
+\[
+ z_i=x_i-L-d_i\qquad (1\le i\le k)
+\]
+form a partition in a $k$ by $b$ rectangle.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.35mm,y=-3.35mm,font=\small]
+ \foreach \i/\q in {1/12,2/10,3/9,4/6,5/5,6/5,7/3,8/2,9/2,10/2,11/1,12/1}{
+   \foreach \j in {1,...,\q}{
+     \ifnum\i<4 \ifnum\j<4 \def\shadecell{ink!80}\else\def\shadecell{sea!72}\fi
+     \else\ifnum\j<4 \def\shadecell{ochre!78}\else\def\shadecell{ink!17}\fi\fi
+     \filldraw[fill=\shadecell,draw=white,line width=.28pt] (\j-1,\i-1) rectangle (\j,\i);
+   }
+ }
+ \node[anchor=north west,ink] at (0,12.4) {$\lambda$};
+ \draw[ink,->] (13.7,5.5) -- (16.15,5.5);
+ \foreach \j/\lab/\q/\a/\z in {1/R/12/2/3,2/C/12/2/3,3/R/10/1/2,4/C/10/1/2,5/R/9/0/2,6/C/7/0/0}{
+  \ifodd\j \def\col{sea}\else\def\col{ochre}\fi
+  \node[\col] at (19+2.35*\j,1.3) {\textbf{\lab}};
+  \node at (19+2.35*\j,4.1) {$\q$};
+  \node at (19+2.35*\j,6.6) {$\a$};
+  \node[ink] at (19+2.35*\j,9.3) {$\z$};
+ }
+ \node at (18.6,4.1) {$x_i$};
+ \node at (18.6,6.6) {$d_i$};
+ \node[ink] at (18.6,9.3) {$z_i$};
+ \draw[ink!50] (17.7,2.6)--(34.1,2.6) (17.7,7.9)--(34.1,7.9);
+ \draw[ink,->] (35.2,5.5)--(37.8,5.5);
+ \foreach \i/\q in {1/3,2/3,3/2,4/2,5/2}
+  \foreach \j in {1,...,\q}
+    \filldraw[fill=ink!70,draw=white,line width=.28pt] (38+\j,2+\i) rectangle (39+\j,3+\i);
+ \node[ink] at (40.5,9.5) {$z$};
+\end{tikzpicture}
+\caption{A group with $L=7$ and short remainder $\mu=(3,2,2)$ in light gray. The long rows (R) and columns (C) include the dark intersection. Two ties are broken in favor of rows. The strict drops after positions two and four give the offsets $d_i$. Subtracting these and $L$ yields the partition at right.}
+\label{diagramfig}
+\end{figure}
+
+Within each group this map is injective and its image is an ideal. To check the second assertion, decrease $z$ to any nonnegative subpartition and add back the same offsets. The two lists have the prescribed order, including all required strict decreases. They remain long. Reattach them to $\mu$ with their common $s$ by $t$ intersection counted once. The short rows and columns have the same lengths as before, since they are determined by $\mu$, the two counts and the initial fully occupied strips. More explicitly, rows below the long rows which meet $\mu$ have length $t+\mu_i<L$ with the shifted row index $i$. They lie within the first $L$ rows, as their indices are at most the original height of column $t+1$, which is less than $L$. Every long column reaches them. The identical argument for columns applies to the width of row $s+1$. Farther rows or columns are determined entirely by the added lists and have length at most $t$ or $s$, respectively. Thus the new diagram is a subpartition of the original one with the same group data. The image is an ideal as claimed. This reasoning includes empty lists and an empty $\mu$.
+
+The original area satisfies
+\[
+ |\lambda|=|\mu|+\sum_i x_i-st
+            =\sum_i z_i+O_d(L\log b).
+\]
+The case $k=0$ gives a single word in rank zero. Otherwise the ideal of $z$ gives a shifted family of $k$-sets on $b+k$ letters. In both cases its edge count is the sum of the areas of its $z$ by \eqref{area}.
+
+\heading{Combining the groups.}
+Use $b+d$ letters for all these images and introduce $u=\lceil C'_d b^{d/(d+1)}\rceil$ additional letters. For each group of rank $k$ append a different fixed subset of size $R-k$ of the additional letters. There are enough choices since $R-k\ge d+1$ and there are at most $m\le b^d$ groups. Distinct groups give disjoint images and all edges within an image are preserved. We have constructed a family of $m$ sets of rank $R$ on $b+d+u$ letters with average degree at least
+$\avg_{r,b}(m)-O_d(L\log b)$.
+
+Retain a uniform subset of $b+R$ letters. Each edge survives with probability
+\[
+ \binom{b+R}{R+1}\big/\binom{b+d+u}{R+1}
+       =1-O_d(u/b)
+\]
+since its two endpoints use $R+1$ letters. Take an outcome with at least the expected number of surviving edges, and pad back to size $m$ by arbitrary unused sets. There is room since $m\le b^d$. We obtain
+\[
+ \avg_{R,b}(m)\ge(1-O_d(u/b))
+             \big(\avg_{r,b}(m)-O_d(L\log b)\big).
+\]
+Finally $\avg_{R,b}(m)\gg_d b$ for $m>b+1$. For example, take all the $R$-sets on $b+R$ letters and repeatedly extract disjoint groups of size $\lfloor b/2\rfloor$ sharing $R-1$ letters until we have $\lfloor m/\lfloor b/2\rfloor\rfloor$ groups. At each step fewer than $b^d$ sets have been removed. The average remaining number through an $(R-1)$-set is $(b+1)-o(1)$ by counting incidences, so extraction is possible. Pad the remainder. This absorbs the additive error and proves the theorem.
+\end{proof}
+
+\section{Proof of the uniform formula}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+On any sequence take a subsequence where $a\to\infty$ or $a$ stays bounded. In the first case $k=a+O(\log(2+a))$ by \eqref{ay}. For every $x>0$,
+\[
+ 1-1/k\le G_k(x)/x\le1.
+\]
+Use $(1-u)^{1+1/k}\ge1-(1+1/k)u$ for the lower bound. Now \eqref{uniform} follows from Theorem~\ref{large}.
+
+In the second case $m\le b^d$ eventually for some fixed positive integer $d$, by $bF(a/b)=a\log(1+b/a)+b\log(1+a/b)$. By Theorem~\ref{reduce} we may replace $r$ by $\min(r,2d+1)$ with relative error tending to zero. Pass to a further subsequence where this rank $R$ and $k$ are fixed. We have $1\le k\le R$ since $m>b+1$, $m\le\binom{b+R}R$ and the definition of $y$ does not involve the rank.
+
+For fixed $R\ge2$ Zeng~\cite[Theorem 1.1 and equations (5)--(6)]{Zeng} gives the following consequences, with $b+R\sim b$ used for the ground set size. If $m/b^j\to c>0$ for $1\le j\le R$, then
+\[
+ \avg_{R,b}(m)/b\to j G_j(j!c)/(j!c).
+\]
+If $b^j=o(m)$ and $m=o(b^{j+1})$ for $1\le j<R$, the limit is $j$. For clarity, in the first assertion the fixed-rank edge count has leading coefficient $G_j(j!c)/(2(j-1)!)$ on $b^{j+1}$, with $G_R=F_R$ on $[0,1]$ in the dense case. Dividing by $m/2$ gives the displayed average degree.
+
+Pass once more to a subsequence on which $x$ tends to a limit in $[0,\infty]$. If that limit is positive and finite the first assertion applies at $j=k$ and $G_k$ is continuous. If $x\to0$, then $k\ge2$ and $b^{k-1}=o(m)$ by $y\ge k-1/2$. Indeed for fixed bounded $y$ the product in \eqref{y} has logarithm $y\log b+O(1)$ by summing $\log(1+y/i)=y/i+O(i^{-2})$. The second assertion now gives $k-1$, which agrees with $\lim_{x\downarrow0}kG_k(x)/x$. If $x\to\infty$, then $k<R$ and $m=o(b^{k+1})$ by $y<k+1/2$. The limit is $k$, again agreeing with \eqref{uniform}. Every sequence admits the required subsequence, proving uniformity.
+\end{proof}
+
+\subsection{Two consequences}
+
+The boundary count of a family of size $m$ is $mrb-2e(\FF)$. In the interior range the error in \eqref{entropy} also gives an estimate for sets whose measure is subexponential in $n$.
+
+\begin{corollary}\label{tails}
+Let $r/n\to p\in(0,1/2]$. Suppose
+$\log n=o(t)$ and $t=o(n)$ for $t=\log(\binom nr/m)$. Then
+\[
+ rb-\avg_{r,b}(m)\sim\frac{(1-p)n}{\log(1/p)}\,t .
+\]
+The same conclusion holds for the lexicographic family.
+\end{corollary}
+\begin{proof}
+By the integral comparison in \eqref{ay}, $b(F(r/b)-F(a/b))=t+O(\log n)$. The assumptions give $a/b-r/b=o(1)$ and $G(r/b)\to\log(1/p)$. Apply the mean value theorem and \eqref{entropy}.
+\end{proof}
+
+At lower rates \eqref{entropy} simplifies as well. If $a\to\infty$ and $a=o(b)$, then $\log m\sim a\log(b/a)$ and $\log(b/\log m)\sim\log(b/a)$. Consequently
+\[
+ \avg_{r,b}(m)\sim\frac{b\log m}{\log(b/\log m)}.
+\]
+In each of these comparisons, $r$ only constrains the available family sizes once $b$ is fixed.
+
+\section{Independent checks and formal scope}
+
+\heading{Sampling a pair.}
+The script \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/checks/reveal.py}{\texttt{reveal.py}} enumerates every nonempty shifted family in the balanced slice for $2\le b\le4$. For each family it computes the induced edge count directly, compares with \eqref{area}, and visits every restriction of positive size in Section~\ref{pair}. It checks \eqref{vstep} by counting edges and \eqref{marginal}, \eqref{hstep} and \eqref{istep} numerically. The last column counts observed equalities in \eqref{marginal} to tolerance $10^{-10}$. The script also tests Lemma~\ref{scalar} on random finite laws with rational weights.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$b$&Families&Restrictions&Observed equalities\\
+\midrule
+2&7&64&4\\
+3&65&1\,725&6\\
+4&9\,303&508\,824&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Order within groups.}
+The script \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/checks/diagrams.py}{\texttt{diagrams.py}} checks rectangles of sizes $6\times8$, $8\times8$, $8\times10$ and $10\times10$ at thresholds $3,5,7$. It keeps all partitions with $s+t<L$ for this finite check. Of $154\,052$ diagram instances, $115\,493$ use both kinds of long parts and $63\,205$ have a tie between kinds. For each of the $21\,266$ groups the script checks injectivity and the area formula, then tests all immediate downward steps in the image. All $205\,717$ steps lift to subpartitions in the same group. The same script checks $478\,181$ nonempty lexicographic initial segments at $1\le r\le b\le10$, comparing direct inversion sums with the recursive calculation, including the contribution within the prefix. These checks are independent of the proofs.
+
+\heading{Formal scope.}
+The file \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Reveal.lean}{\texttt{Reveal.lean}} proves the scalar quadratic cost bounds, their combination under the integrated moment estimates, a supporting-line argument on a finite probability space and the final implication of the inductive step. The file \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Chamber.lean}{\texttt{Chamber.lean}} verifies the removal and reattachment of offsets for an ordered list under prescribed adjacent drops, the sum of the lengths and the prefix cost inequality. The entropy inequalities, the passage from diagrams to actual families and the asymptotic results remain written proofs. The verification uses \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/v1.0.0}{GitHub release} of this preprint includes the \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/The-Kleitman-West-Problem-at-All-Ranks-and-Sizes.tex}{\LaTeX{} source}, \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/README.md}{reproduction instructions} and \href{https://github.com/Kohze/kleitman-west-all-ranks/tree/v1.0.0/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Chamber.lean}{\texttt{Chamber.lean}} and \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Reveal.lean}{\texttt{Reveal.lean}}. The \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AK} R. Ahlswede and G. O. H. Katona, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/31.pdf}{Graphs with maximal number of adjacent pairs of edges}, Acta Math. Acad. Sci. Hungar. 32 (1978), 97--120.
+\bibitem{short} R. Gounder and S. Schmidt, \emph{The Kleitman--West problem in a uniform quadratic range}. \href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
+\bibitem{ball} R. Gounder and S. Schmidt, \emph{Spectral optimality of Hamming balls below half the dimension}. \href{https://github.com/Kohze/hamming-balls-below-half/releases/tag/v1.1.0}{Preprint v1.1.0 (2026)}.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West problem}. \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}

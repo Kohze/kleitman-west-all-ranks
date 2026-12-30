@@ -1,0 +1,59 @@
+{
+  "balanced": [
+    {
+      "b": 2,
+      "ideals": 7,
+      "restrictions": 64,
+      "entropy_equal": 4,
+      "max_scaled": 2.0
+    },
+    {
+      "b": 3,
+      "ideals": 65,
+      "restrictions": 1725,
+      "entropy_equal": 6,
+      "max_scaled": 3.0
+    },
+    {
+      "b": 4,
+      "ideals": 9303,
+      "restrictions": 508824,
+      "entropy_equal": 8,
+      "max_scaled": 4.0
+    }
+  ],
+  "odds": [
+    {
+      "atoms": 2,
+      "minimum": -2.220446049250313e-16
+    },
+    {
+      "atoms": 3,
+      "minimum": 0.002336910968901873
+    },
+    {
+      "atoms": 4,
+      "minimum": 0.013294950378425652
+    },
+    {
+      "atoms": 5,
+      "minimum": 0.0303732957683982
+    },
+    {
+      "atoms": 6,
+      "minimum": 0.029413954903824813
+    },
+    {
+      "atoms": 7,
+      "minimum": 0.026507881612733764
+    },
+    {
+      "atoms": 8,
+      "minimum": 0.04813632334314133
+    },
+    {
+      "atoms": 9,
+      "minimum": 0.05988919085912303
+    }
+  ]
+}
