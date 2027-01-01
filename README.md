@@ -1,5 +1,11 @@
 # The Kleitman-West problem at all ranks and sizes
 
+> **Priority notice · 1 January 2027**
+>
+> Wren Aquila has priority for the uniform leading asymptotic in Theorem 1 and the boundary regime of Corollary 6. Please cite [Aquila, *The Kleitman–West edge count at all ranks*](https://hexagonmath.org/2612.09758v1), published on 28 December 2026, two days before our first release. We make no priority claim for those results.
+>
+> Our contributions here are an alternative proof, the quantitative entropy estimate in Theorem 2 and the bounded-rank reduction in Theorem 5.
+
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
 Research preprint · 30 December 2026 · [Attribution correction](https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/attribution-2027-01-01) · [Correspondence](mailto:robin@vaionex.com)
 
@@ -7,7 +13,7 @@ Research preprint · 30 December 2026 · [Attribution correction](https://github
 
 ## Prior work and scope
 
-[Wren Aquila, *The Kleitman–West edge count at all ranks*](https://hexagonmath.org/2612.09758v1), published on Hexagon on 28 December 2026, predates our [30 December release](https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/v1.0.0). His result covers the leading asymptotic in Theorem 1 and the boundary regime in our final corollary. Aquila chooses the closest binomial size in logarithmic scale. Our formulation rounds a real binomial parameter.
+Our [30 December release](https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/v1.0.0) used a different parametrization of the same leading term. Aquila chooses the closest binomial size in logarithmic scale. Our formulation rounds a real binomial parameter.
 
 Our proof uses an entropy estimate obtained by deleting a random occupied and vacant position (Theorem 2). For polynomial family sizes Theorem 5 bounds the relative error when reducing to rank 2d + 1 for families of size at most b^d. The fixed-rank asymptotic uses [Zeng’s theorem](https://arxiv.org/abs/2611.05162).
 
