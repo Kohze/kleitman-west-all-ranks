@@ -5,20 +5,20 @@
 \usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\definecolor{ochre}{HTML}{B56325}
-\definecolor{ink}{HTML}{12344D}
-\definecolor{sea}{HTML}{076660}
-\usepackage[colorlinks=true,urlcolor=sea,citecolor=ink,linkcolor=ink,pdfencoding=auto,bookmarksopen=false]{hyperref}
+\definecolor{ochre}{gray}{0.61}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0.30}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksopen=false]{hyperref}
 \hypersetup{
   pdftitle={The Kleitman-West problem at all ranks and sizes},
   pdfauthor={Robin Gounder and Samuel Schmidt},
-  pdfsubject={Research preprint v1.0.0, 30 December 2026},
+  pdfsubject={Mathematics preprint},
   pdfkeywords={Kleitman-West problem, Johnson graph, edge isoperimetry, lexicographic order, adjacent pairs}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}Johnson graphs at all ranks and sizes}
-\fancyhead[R]{\small\color{sea}R. Gounder and S. Schmidt}
+\fancyhead[L]{\small\color{black}Johnson graphs at all ranks and sizes}
+\fancyhead[R]{\small\color{black}R. Gounder and S. Schmidt}
 \fancyfoot[R]{\textcolor{ink}{\thepage}}
-\fancyfoot[L]{\footnotesize\color{ink}30 December 2026}
+\fancyfoot[L]{\footnotesize\color{black}\href{https://doi.org/10.5281/zenodo.25806859}{doi:10.5281/zenodo.25806859}}
 \renewcommand{\headrulewidth}{0.3pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -39,18 +39,18 @@
 \newcommand{\asym}{\asymp}
 \newcommand{\ex}{\mathbb E}
 \newcommand{\Var}{\operatorname{Var}}
-\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{black}#1}\quad}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt plus 1pt minus 1pt}
 \setlength{\parindent}{1.2em}
 \widowpenalty=10000 \clubpenalty=10000 \raggedbottom
 \allowdisplaybreaks[2]
-\title{\vspace{-32pt}\bfseries\color{ink}The Kleitman--West problem\\[3pt] at all ranks and sizes}
+\title{\vspace{-32pt}\bfseries\color{black}The Kleitman--West problem\\[3pt] at all ranks and sizes}
 \author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small Research preprint v1.0.0\quad 30 December 2026\vspace{-5pt}}
+\date{}
 \newcommand{\HH}{\mathcal H}
 \newcommand{\QQ}{\mathcal Q}
 \newcommand{\FF}{\mathcal F}
@@ -67,12 +67,17 @@
 \newcommand{\Ent}{\mathsf H}
 \newcommand{\E}{\mathbb E}
 \newcommand{\inv}{\operatorname{inv}}
+\hypersetup{pdfsubject={Mathematics preprint (10.5281/zenodo.25806859)},
+  pdfkeywords={Johnson graphs, Kleitman–West problem, edge isoperimetry, entropy, uniform asymptotics, MSC2020 05C35, 05D05, 94A17}}
 \begin{document}
 \maketitle
+\enlargethispage{-25pt}
 
 
 \begin{abstract}
-We determine the maximum number of edges induced by a given number of vertices of a Johnson graph, up to a relative error tending uniformly to zero over all ranks and all nontrivial family sizes. The formula uses a real parameter determined by a binomial coefficient. When this parameter grows, the initial segment in lexicographic order is asymptotically optimal. The proof in that range removes one occupied and one vacant coordinate at random. A convex function of the normalized edge count pays for the correlation between the remaining edges and the information revealed. For families of polynomial size, a decomposition of partitions in a rectangle reduces the problem to bounded rank, where we use the fixed-rank theorem of Zeng.
+Wren Aquila obtained a uniform asymptotic formula for the largest induced edge count in Johnson graphs over all ranks and family sizes. We give another proof and quantitative estimates. When the effective rank grows, random deletion of an occupied and a vacant coordinate gives a bound in terms of entropy and an explicit estimate for lexicographic families. A convex function of the normalized edge count controls the effect of conditioning on the two deleted positions. For polynomial family sizes we use partitions in a rectangle to bound the relative cost of reducing the rank to a constant. The reduced rank depends only on the exponent of the polynomial bound. We then apply the fixed-rank theorem of Zeng.
+\par\medskip\noindent\textit{Keywords.} Johnson graphs, Kleitman--West problem, edge isoperimetry, entropy, uniform asymptotics.
+\par\smallskip\noindent\textit{2020 Mathematics Subject Classification.} Primary 05C35. Secondary 05D05, 94A17.
 \end{abstract}
 
 \section{Main results}
@@ -110,6 +115,14 @@ Then, uniformly over these $m$ and $1\le r\le b$ as $b\to\infty$,
 
 For example, if $m\sim c b^j$ with $c>0$ and $j$ a fixed positive integer, then $\avg_{r,b}(m)/b\to j G_j(j!c)/(j!c)$, including the clique range. If $b^j=o(m)$ and $m=o(b^{j+1})$, then $\avg_{r,b}(m)/b\to j$. When $y\to\infty$ the result takes the simpler form $\avg_{r,b}(m)\sim by$, with a quantitative estimate below.
 
+\heading{Comparison at the binomial sizes.}
+If $m=\binom{b+j}{b}$ with $2\le j\le r$, then $y=k=j$ and
+$x=1$, so $G_k(x)=1$. The leading term is $bj$. It is exact at these
+sizes by \href{https://doi.org/10.5281/zenodo.25806863}{the sharp binomial bound}. In particular,
+if $j=r-1$ and $r\to\infty$, the exact external degree averaged over
+an optimal family is $rb-bj=b$. An error of $o(bj)$ in the induced
+degree alone would not give this boundary estimate, since $b=o(bj)$.
+
 \heading{An entropy parameter.}
 Use natural logarithms and let
 \[
@@ -141,7 +154,7 @@ Divide \eqref{entropy} by $n^2$ and use continuity and strict increase of $F$.
 \end{proof}
 
 \heading{Background and proof outline.}
-Ahlswede and Katona~\cite{AK} solved the rank two case. Zeng~\cite[Theorem 1.1]{Zeng} determined a relative asymptotic over the full size range for each fixed rank. Our earlier preprint~\cite{short} concerns exact values in a quadratic range. Another paper~\cite{ball} obtains a sharp exponential-size limit for the induced spectral radius and a strict inequality for the average degree. Corollary~\ref{exp} gives the average degree limit itself.
+Ahlswede and Katona~\cite{AK} solved rank two. Zeng~\cite{Zeng} treated fixed ranks. Aquila~\cite{Aquila} established the uniform asymptotic before our 30 December release, choosing the closest binomial size on a logarithmic scale. His boundary theorem also covers the range of vanishing densities in Corollary~\ref{tails}. See~\cite{short} for a quadratic range and~\cite{ball} for the spectral problem.
 
 The proof of Theorem~\ref{large} is independent of the fixed-rank result. The upper bound can be proved at rank $b$ since adjoining $b-r$ elements common to all sets preserves every adjacency. We pass to a shifted family, whose edge count is the sum of inversion counts of its words. The coordinate probabilities control this sum through a scalar entropy inequality. Revealing the positions of a random one and zero together keeps the two counts equal. We use a convex potential to pass the entropy bound through these successive restrictions.
 
@@ -342,7 +355,7 @@ form a partition in a $k$ by $b$ rectangle.
  \draw[ink,->] (13.7,5.5) -- (16.15,5.5);
  \foreach \j/\lab/\q/\a/\z in {1/R/12/2/3,2/C/12/2/3,3/R/10/1/2,4/C/10/1/2,5/R/9/0/2,6/C/7/0/0}{
   \ifodd\j \def\col{sea}\else\def\col{ochre}\fi
-  \node[\col] at (19+2.35*\j,1.3) {\textbf{\lab}};
+  \node[black] at (19+2.35*\j,1.3) {\textbf{\lab}};
   \node at (19+2.35*\j,4.1) {$\q$};
   \node at (19+2.35*\j,6.6) {$\a$};
   \node[ink] at (19+2.35*\j,9.3) {$\z$};
@@ -432,7 +445,7 @@ In each of these comparisons, $r$ only constrains the available family sizes onc
 \section{Independent checks and formal scope}
 
 \heading{Sampling a pair.}
-The script \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/checks/reveal.py}{\texttt{reveal.py}} enumerates every nonempty shifted family in the balanced slice for $2\le b\le4$. For each family it computes the induced edge count directly, compares with \eqref{area}, and visits every restriction of positive size in Section~\ref{pair}. It checks \eqref{vstep} by counting edges and \eqref{marginal}, \eqref{hstep} and \eqref{istep} numerically. The last column counts observed equalities in \eqref{marginal} to tolerance $10^{-10}$. The script also tests Lemma~\ref{scalar} on random finite laws with rational weights.
+The script \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/checks/reveal.py}{\texttt{reveal.py}} enumerates every nonempty shifted family in the balanced slice for $2\le b\le4$. For each family it computes the induced edge count directly, compares with \eqref{area}, and visits every restriction of positive size in Section~\ref{pair}. It checks \eqref{vstep} by counting edges and \eqref{marginal}, \eqref{hstep} and \eqref{istep} numerically. The last column counts observed equalities in \eqref{marginal} to tolerance $10^{-10}$. The script also tests Lemma~\ref{scalar} on random finite laws with rational weights.
 \begin{center}
 \begin{tabular}{rrrr}
 \toprule
@@ -446,21 +459,29 @@ $b$&Families&Restrictions&Observed equalities\\
 \end{center}
 
 \heading{Order within groups.}
-The script \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/checks/diagrams.py}{\texttt{diagrams.py}} checks rectangles of sizes $6\times8$, $8\times8$, $8\times10$ and $10\times10$ at thresholds $3,5,7$. It keeps all partitions with $s+t<L$ for this finite check. Of $154\,052$ diagram instances, $115\,493$ use both kinds of long parts and $63\,205$ have a tie between kinds. For each of the $21\,266$ groups the script checks injectivity and the area formula, then tests all immediate downward steps in the image. All $205\,717$ steps lift to subpartitions in the same group. The same script checks $478\,181$ nonempty lexicographic initial segments at $1\le r\le b\le10$, comparing direct inversion sums with the recursive calculation, including the contribution within the prefix. These checks are independent of the proofs.
+The script \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/checks/diagrams.py}{\texttt{diagrams.py}} checks rectangles of sizes $6\times8$, $8\times8$, $8\times10$ and $10\times10$ at thresholds $3,5,7$. It keeps all partitions with $s+t<L$ for this finite check. Of $154\,052$ diagram instances, $115\,493$ use both kinds of long parts and $63\,205$ have a tie between kinds. For each of the $21\,266$ groups the script checks injectivity and the area formula, then tests all immediate downward steps in the image. All $205\,717$ steps lift to subpartitions in the same group. The same script checks $478\,181$ nonempty lexicographic initial segments at $1\le r\le b\le10$, comparing direct inversion sums with the recursive calculation, including the contribution within the prefix. These checks are independent of the proofs.
 
 \heading{Formal scope.}
-The file \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Reveal.lean}{\texttt{Reveal.lean}} proves the scalar quadratic cost bounds, their combination under the integrated moment estimates, a supporting-line argument on a finite probability space and the final implication of the inductive step. The file \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Chamber.lean}{\texttt{Chamber.lean}} verifies the removal and reattachment of offsets for an ordered list under prescribed adjacent drops, the sum of the lengths and the prefix cost inequality. The entropy inequalities, the passage from diagrams to actual families and the asymptotic results remain written proofs. The verification uses \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
+The file \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/lean/Reveal.lean}{\texttt{Reveal.lean}} proves the scalar quadratic cost bounds, their combination under the integrated moment estimates, a supporting-line argument on a finite probability space and the final implication of the inductive step. The file \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/lean/Chamber.lean}{\texttt{Chamber.lean}} verifies the removal and reattachment of offsets for an ordered list under prescribed adjacent drops, the sum of the lengths and the prefix cost inequality. The entropy inequalities, the passage from diagrams to actual families and the asymptotic results remain written proofs. The verification uses \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
 
+\clearpage
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/v1.0.0}{GitHub release} of this preprint includes the \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/The-Kleitman-West-Problem-at-All-Ranks-and-Sizes.tex}{\LaTeX{} source}, \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/README.md}{reproduction instructions} and \href{https://github.com/Kohze/kleitman-west-all-ranks/tree/v1.0.0/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Chamber.lean}{\texttt{Chamber.lean}} and \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/lean/Reveal.lean}{\texttt{Reveal.lean}}. The \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/v1.0.0/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+\noindent\textit{GitHub repository.}\quad{\small\url{https://github.com/Kohze/kleitman-west-all-ranks}}
+
+The \href{https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/attribution-2027-01-01}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/The-Kleitman-West-Problem-at-All-Ranks-and-Sizes.tex}{\LaTeX{} source}, \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/README.md}{reproduction instructions} and \href{https://github.com/Kohze/kleitman-west-all-ranks/tree/attribution-2027-01-01/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/lean/Chamber.lean}{\texttt{Chamber.lean}} and \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/lean/Reveal.lean}{\texttt{Reveal.lean}}. The \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/kleitman-west-all-ranks/blob/attribution-2027-01-01/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+
+The \href{https://doi.org/10.5281/zenodo.25806859}{Zenodo record} contains the source for this edition.
 
 \section*{Generative AI disclosure}
 OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
 
-\begin{thebibliography}{9}\raggedright
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\raggedright
 \bibitem{AK} R. Ahlswede and G. O. H. Katona, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/31.pdf}{Graphs with maximal number of adjacent pairs of edges}, Acta Math. Acad. Sci. Hungar. 32 (1978), 97--120.
 \bibitem{short} R. Gounder and S. Schmidt, \emph{The Kleitman--West problem in a uniform quadratic range}. \href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
 \bibitem{ball} R. Gounder and S. Schmidt, \emph{Spectral optimality of Hamming balls below half the dimension}. \href{https://github.com/Kohze/hamming-balls-below-half/releases/tag/v1.1.0}{Preprint v1.1.0 (2026)}.
 \bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West problem}. \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\bibitem{Aquila} W. Aquila, \emph{The Kleitman--West edge count at all ranks}, 28 December 2026,
+\href{https://hexagonmath.org/2612.09758v1}{Hexagon 2612.09758v1}.
 \end{thebibliography}
 \end{document}
